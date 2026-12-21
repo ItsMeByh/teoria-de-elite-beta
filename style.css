@@ -213,3 +213,19 @@ footer p {
         transition: none;
     }
 }
+.marca {
+    display: flex;
+    align-items: center;
+}
+
+.marca img {
+    width: 100px;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 800px) {
+    .marca img {
+        width: 75px;
+    }
+}
