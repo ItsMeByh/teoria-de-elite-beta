@@ -21,7 +21,23 @@ async function verificarAcesso() {
             window.location.replace("./");
             return;
         }
-const { data: aceiteAtual, error: erroAceite } =
+const { data: autorizado, error: erroAutorizacao } =
+    await cliente.rpc("acesso_adulto_autorizado");
+
+if (erroAutorizacao) throw erroAutorizacao;
+
+if (autorizado !== true) {
+    document.getElementById("areaAluno").hidden = true;
+    document.getElementById("aceiteTermos").hidden = true;
+
+    carregando.hidden = false;
+    carregando.textContent =
+        "Sua conta ainda não foi autorizada. Aguarde a liberação do acesso.";
+
+    sair.hidden = false;
+    return;
+}
+        const { data: aceiteAtual, error: erroAceite } =
     await cliente.rpc("meu_aceite_termos");
 
 if (erroAceite) throw erroAceite;
