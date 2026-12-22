@@ -172,3 +172,67 @@ async function consultarBolsa(userId) {
             "Não foi possível consultar sua bolsa.";
     }
 }
+async function comemorarBolsa(vaga) {
+    try {
+        vaga = Number(vaga);
+
+        if (!Number.isInteger(vaga) || vaga < 1 || vaga > 5) {
+            return;
+        }
+
+        const janela = document.getElementById("celebracaoBolsa");
+        const confetes = document.getElementById("confetesBolsa");
+        const textoVaga = document.getElementById("celebracaoVaga");
+        const botao = document.getElementById("fecharCelebracao");
+
+        if (
+            !janela || !confetes || !textoVaga || !botao ||
+            typeof janela.showModal !== "function" || janela.open
+        ) return;
+
+        const { data, error } = await cliente.rpc(
+            "reservar_celebracao_bolsa"
+        );
+
+        if (error || data !== vaga) return;
+
+        textoVaga.textContent =
+            "Você conquistou a vaga " + vaga + " de 5.";
+
+        confetes.replaceChildren();
+
+        botao.onclick = () => janela.close();
+
+        janela.addEventListener("close", () => {
+            confetes.replaceChildren();
+        }, { once: true });
+
+        janela.showModal();
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            const cores = [
+                "#D4AF37",
+                "#FFD700",
+                "#F5E3A6",
+                "#B8860B"
+            ];
+
+            for (let i = 0; i < 45; i++) {
+                const confete = document.createElement("span");
+
+                confete.className = "confete-dourado";
+                confete.style.left = Math.random() * 100 + "%";
+                confete.style.background =
+                    cores[i % cores.length];
+
+                confete.style.animationDelay =
+                    Math.random() * 1.5 + "s";
+
+                confetes.appendChild(confete);
+            }
+        }
+
+    } catch (erro) {
+        console.warn("Não foi possível exibir a comemoração.");
+    }
+}
