@@ -26,7 +26,52 @@
     <p id="carregando" role="status">
         Verificando acesso...
     </p>
+<section id="aceiteTermos" class="aceite-card"
+         aria-labelledby="tituloAceite" hidden>
 
+    <h1 id="tituloAceite">Conclua seu cadastro</h1>
+
+    <p>
+        Antes de acessar o Teoria de Elite,
+        confirme as informações abaixo.
+    </p>
+
+    <p>
+        Leia os <a href="termos.html" target="_blank"
+        rel="noopener">Termos de Uso</a>
+        e a <a href="privacidade.html" target="_blank"
+        rel="noopener">Política de Privacidade</a>.
+    </p>
+
+    <form id="formAceite">
+
+        <label class="aceite-item">
+            <input type="checkbox" id="declaracaoMaior" required>
+            <span>Declaro possuir 18 anos ou mais.</span>
+        </label>
+
+        <label class="aceite-item">
+            <input type="checkbox" id="declaracaoTermos" required>
+            <span>
+                Aceito os Termos de Uso e declaro
+                ter lido a Política de Privacidade.
+            </span>
+        </label>
+
+        <button type="submit" id="concluirAceite" disabled>
+            Concluir cadastro
+        </button>
+
+        <p id="mensagemAceite" role="status"></p>
+
+    </form>
+
+    <p class="aviso-menor">
+        Menores de 18 anos devem solicitar a
+        participação de um responsável legal.
+    </p>
+
+</section>
     <main id="areaAluno" hidden>
 
         <section class="boas-vindas">
