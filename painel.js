@@ -74,3 +74,31 @@ sair.addEventListener("click", async () => {
 });
 
 verificarAcesso();
+async function consultarBolsa(userId) {
+    const mensagem = document.getElementById("mensagemBolsa");
+
+    try {
+        const { data, error } = await cliente
+            .from("bolsas_fundadores")
+            .select("vaga")
+            .eq("user_id", userId)
+            .maybeSingle();
+
+        if (error) throw error;
+
+        if (data) {
+            mensagem.textContent =
+                "Parabéns! Você conquistou uma bolsa integral. Vaga " +
+                data.vaga + " de 5.";
+
+            mensagem.style.color = "#D4AF37";
+        } else {
+            mensagem.textContent =
+                "Nenhuma bolsa atribuída à sua conta no momento.";
+        }
+
+    } catch (erro) {
+        mensagem.textContent =
+            "Não foi possível consultar sua bolsa.";
+    }
+}
