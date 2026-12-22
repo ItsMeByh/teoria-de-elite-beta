@@ -5,15 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080808">
     <title>Teoria de Elite | Pré-lançamento</title>
-<link rel="stylesheet" href="style.css?v=6">
+
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
     <header>
-     <a href="./" class="marca">
-    <img src="logo.png.jpeg" alt="Teoria de Elite">
-</a>
-        <a href="#login" class="entrar">Entrar</a>
+        <a href="./" class="marca">
+            <img src="logo.png.jpeg" alt="Teoria de Elite">
+        </a>
+
+        <a href="#avisoPreLancamento"
+           class="entrar"
+           id="atalhoLogin">
+            Em breve
+        </a>
     </header>
 
     <main>
@@ -30,33 +36,38 @@
 
             <div class="oferta">
                 <h2>Alunos Fundadores</h2>
-<p>
-    Os 5 primeiros participantes elegíveis receberão
-    bolsas de 100% para os três níveis da nossa
-    formação musical.
-</p>
 
-<p>
-    Os 5 participantes elegíveis seguintes receberão
-    bolsas de 50% para os níveis I e II.
-</p>
+                <p>
+                    Estamos preparando um programa especial
+                    para os primeiros alunos do Teoria de Elite.
+                </p>
 
-<p>
-    A distribuição ocorrerá após a abertura oficial,
-    conforme a ordem de conclusão dos cadastros elegíveis
-    e as condições dos
-    <a href="termos.html">Termos de Uso</a>.
-</p>
-
-<p>
-    Limitado a uma bolsa por conta e por beneficiário.
-</p>
+                <p>
+                    As bolsas de estudos, os critérios de
+                    participação e a data de abertura serão
+                    confirmados no anúncio oficial.
+                </p>
             </div>
         </section>
 
-  <section class="cadastro" id="cadastro" hidden>
+        <section class="login" id="avisoPreLancamento">
+            <h2>Cadastros em breve</h2>
+
+            <p>
+                Estamos preparando tudo para receber
+                nossos primeiros alunos.
+            </p>
+
+            <p>
+                Acompanhe o Teoria de Elite.
+                A abertura dos cadastros será anunciada
+                em breve.
+            </p>
+        </section>
+
+        <section class="cadastro" id="cadastro" hidden>
             <h2>Crie sua conta</h2>
-      
+
             <form id="formCadastro">
                 <label for="nome">Nome completo</label>
                 <input id="nome" type="text"
@@ -71,42 +82,59 @@
                        autocomplete="new-password"
                        minlength="8" required>
 
-                <button type="submit" disabled>Criar conta</button>
+                <button type="submit" disabled>
+                    Criar conta
+                </button>
             </form>
 
             <p>Cadastro em preparação.</p>
         </section>
 
-        <section class="login" id="login">
-           <h2>Crie sua conta ou entre</h2>
-<p class="aviso-idade">
-    O cadastro é destinado a pessoas com 18 anos ou mais.
-    Menores de idade devem solicitar a participação
-    de um responsável legal.
-</p>
+        <section class="login" id="login"
+                 style="display: none;">
+
+            <h2>Acesso à plataforma</h2>
+
+            <p class="aviso-idade">
+                O cadastro é destinado a pessoas com
+                18 anos ou mais. Menores de idade devem
+                solicitar a participação de um
+                responsável legal.
+            </p>
+
             <fieldset class="verificacao-idade">
-    <legend>Você possui 18 anos ou mais?</legend>
+                <legend>Você possui 18 anos ou mais?</legend>
 
-    <label>
-        <input type="radio" name="idade" id="idadeMaior">
-        Sim, tenho 18 anos ou mais.
-    </label>
+                <label>
+                    <input type="radio"
+                           name="idade"
+                           id="idadeMaior">
+                    Sim, tenho 18 anos ou mais.
+                </label>
 
-    <label>
-        <input type="radio" name="idade" id="idadeMenor">
-        Não, sou menor de 18 anos.
-    </label>
-</fieldset>
+                <label>
+                    <input type="radio"
+                           name="idade"
+                           id="idadeMenor">
+                    Não, sou menor de 18 anos.
+                </label>
+            </fieldset>
 
-<p id="mensagemIdade" role="status"></p>
-            <button type="button" id="loginGoogle" disabled>
-    Continuar com Google
-</button>
+            <p id="mensagemIdade" role="status"></p>
 
-<p id="mensagemGoogle" role="status"></p>
+            <button type="button"
+                    id="loginGoogle" disabled>
+                Continuar com Google
+            </button>
 
-<p>Durante o pré-lançamento, o acesso será realizado com uma conta Google.</p>
-          <form id="formLogin" hidden inert>
+            <p id="mensagemGoogle" role="status"></p>
+
+            <p>
+                Durante o pré-lançamento, o acesso será
+                realizado com uma conta Google autorizada.
+            </p>
+
+            <form id="formLogin" hidden inert>
                 <label for="emailLogin">E-mail</label>
                 <input id="emailLogin" type="email"
                        autocomplete="email" required>
@@ -115,22 +143,30 @@
                 <input id="senhaLogin" type="password"
                        autocomplete="current-password" required>
 
-                <button type="submit" disabled>Entrar</button>
+                <button type="submit" disabled>
+                    Entrar
+                </button>
             </form>
+
         </section>
 
     </main>
 
     <footer>
         <p>© 2026 Teoria de Elite.</p>
-    <p>
-    <a href="termos.html">Termos de Uso</a>
-    &nbsp;|&nbsp;
-    <a href="privacidade.html">Política de Privacidade</a>
-</p>
+
+        <p>
+            <a href="termos.html">Termos de Uso</a>
+            &nbsp;|&nbsp;
+            <a href="privacidade.html">
+                Política de Privacidade
+            </a>
+        </p>
     </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="app.js?v=3"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js?v=4"></script>
+
 </body>
 </html>
