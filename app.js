@@ -130,3 +130,39 @@ formCadastro.addEventListener("submit", async (evento) => {
         botaoCadastro.disabled = !CADASTROS_ABERTOS;
     }
 });
+const botaoGoogle = document.getElementById("loginGoogle");
+const mensagemGoogle = document.getElementById("mensagemGoogle");
+
+const GOOGLE_PUBLICO = false;
+const testeGoogle = new URLSearchParams(
+    window.location.search
+).get("testeGoogle") === "1";
+
+botaoGoogle.disabled = !(GOOGLE_PUBLICO || testeGoogle);
+
+botaoGoogle.addEventListener("click", async () => {
+    botaoGoogle.disabled = true;
+    mensagemGoogle.textContent = "Conectando ao Google...";
+
+    try {
+        const { error } = await banco.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: new URL(
+                    "./painel.html",
+                    window.location.href
+                ).href,
+                queryParams: {
+                    prompt: "select_account"
+                }
+            }
+        });
+
+        if (error) throw error;
+
+    } catch (erro) {
+        mensagemGoogle.textContent =
+            "Não foi possível entrar com Google. Tente novamente.";
+        botaoGoogle.disabled = false;
+    }
+});
