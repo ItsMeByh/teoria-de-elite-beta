@@ -228,3 +228,9 @@ botaoGoogle.addEventListener("click", async () => {
         atualizarAcesso();
     }
 });
+window.addEventListener("pageshow", () => {
+    autenticando = false;
+    mensagemGoogle.textContent = "";
+    atualizarAcesso();
+    setTimeout(atualizarAcesso, 0);
+});
