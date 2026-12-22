@@ -79,3 +79,86 @@
         padding: 12px;
     }
 }
+.pagina-painel #aceiteTermos {
+    width: calc(100% - 28px);
+    max-width: 610px;
+    box-sizing: border-box;
+    margin: 40px auto;
+    padding: clamp(22px, 5vw, 36px);
+    background: #111111;
+    border: 1px solid #333;
+    border-radius: 18px;
+    box-shadow: 0 10px 45px rgba(0, 0, 0, 0.3);
+}
+
+#aceiteTermos h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 5vw, 36px);
+    color: #d4af37;
+    margin: 0 0 16px;
+}
+
+#aceiteTermos p {
+    line-height: 1.6;
+    color: #d0d0d0;
+}
+
+#aceiteTermos a {
+    color: #e3c05c;
+    text-decoration: underline;
+}
+
+#formAceite {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+#formAceite .aceite-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: #191919;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: #f0f0f0;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+#formAceite input[type="checkbox"] {
+    appearance: auto;
+    accent-color: #d4af37;
+    width: 21px;
+    min-width: 21px;
+    height: 21px;
+    margin: 2px 0 0;
+    padding: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#concluirAceite {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #d4af37;
+    color: #080808;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#concluirAceite:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#aceiteTermos .aviso-menor {
+    font-size: 13px;
+    color: #aaaaaa;
+    margin-top: 20px;
+}
