@@ -332,3 +332,7 @@ footer p {
 
 </body>
 </html>
+/* Oculta elementos marcados como hidden */
+[hidden] {
+    display: none !important;
+}
