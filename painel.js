@@ -162,6 +162,7 @@ async function consultarBolsa(userId) {
                 data.vaga + " de 5.";
 
             mensagem.style.color = "#D4AF37";
+      await comemorarBolsa(data.vaga);
         } else {
             mensagem.textContent =
                 "Nenhuma bolsa atribuída à sua conta no momento.";
