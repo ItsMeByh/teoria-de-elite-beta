@@ -75,3 +75,58 @@ formLogin.addEventListener("submit", async (evento) => {
         botaoLogin.disabled = false;
     }
 });
+const CADASTROS_ABERTOS = false;
+
+const formCadastro = document.getElementById("formCadastro");
+const botaoCadastro = formCadastro.querySelector("button");
+const mensagemCadastro = document.querySelector(".cadastro p");
+
+botaoCadastro.disabled = !CADASTROS_ABERTOS;
+
+formCadastro.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    if (!CADASTROS_ABERTOS) return;
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const senha = document.getElementById("senha").value;
+
+    if (nome.length < 2 || nome.length > 100) {
+        mensagemCadastro.textContent = "Informe um nome válido.";
+        return;
+    }
+
+    botaoCadastro.disabled = true;
+    mensagemCadastro.textContent = "Criando sua conta...";
+
+    try {
+        const { error } = await banco.auth.signUp({
+            email: email,
+            password: senha,
+            options: {
+                data: { nome: nome },
+                emailRedirectTo: new URL(
+                    "./", window.location.href
+                ).href
+            }
+        });
+
+        if (error) throw error;
+
+        mensagemCadastro.textContent =
+            "Confira seu e-mail para confirmar o cadastro.";
+
+        mensagemCadastro.style.color = "#75D88A";
+        formCadastro.reset();
+
+    } catch (erro) {
+        mensagemCadastro.textContent =
+            "Não foi possível realizar o cadastro. Tente novamente mais tarde.";
+
+        mensagemCadastro.style.color = "#FF6666";
+
+    } finally {
+        botaoCadastro.disabled = !CADASTROS_ABERTOS;
+    }
+});
