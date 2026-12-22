@@ -27,6 +27,9 @@ function atualizarAcesso() {
 
     botaoLogin.disabled = !permitido;
 
+    document.getElementById("emailLogin").disabled = !permitido;
+document.getElementById("senhaLogin").disabled = !permitido;
+    
     botaoGoogle.disabled =
         !permitido || !(GOOGLE_PUBLICO || testeGoogle);
 
