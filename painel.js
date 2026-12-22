@@ -21,7 +21,76 @@ async function verificarAcesso() {
             window.location.replace("./");
             return;
         }
+const { data: aceiteAtual, error: erroAceite } =
+    await cliente.rpc("meu_aceite_termos");
 
+if (erroAceite) throw erroAceite;
+
+const telaAceite = document.getElementById("aceiteTermos");
+
+if (aceiteAtual !== true) {
+
+    carregando.hidden = true;
+    areaAluno.hidden = true;
+    sair.hidden = false;
+    telaAceite.hidden = false;
+
+    const maior = document.getElementById("declaracaoMaior");
+    const termos = document.getElementById("declaracaoTermos");
+    const botao = document.getElementById("concluirAceite");
+    const form = document.getElementById("formAceite");
+    const mensagem = document.getElementById("mensagemAceite");
+
+    let enviando = false;
+
+    function atualizarBotao() {
+        botao.disabled =
+            enviando || !maior.checked || !termos.checked;
+    }
+
+    maior.onchange = atualizarBotao;
+    termos.onchange = atualizarBotao;
+
+    atualizarBotao();
+
+    form.onsubmit = async (evento) => {
+        evento.preventDefault();
+
+        if (enviando || !maior.checked || !termos.checked) {
+            return;
+        }
+
+        enviando = true;
+        atualizarBotao();
+
+        mensagem.textContent = "Concluindo seu cadastro...";
+
+        try {
+            const { data: registrado, error } =
+                await cliente.rpc("registrar_aceite_termos", {
+                    p_maior: maior.checked,
+                    p_termos: termos.checked
+                });
+
+            if (error || registrado !== true) {
+                throw new Error("Falha ao registrar aceite");
+            }
+
+            window.location.reload();
+
+        } catch (erro) {
+            mensagem.textContent =
+                "Não foi possível concluir. Tente novamente.";
+
+            enviando = false;
+            atualizarBotao();
+        }
+    };
+
+    return;
+}
+
+telaAceite.hidden = true;
         const nome = data.user.user_metadata?.nome;
 
         if (nome) {
