@@ -6,9 +6,22 @@ const banco = window.supabase.createClient(
 const CADASTROS_ABERTOS = false;
 const GOOGLE_PUBLICO = false;
 
-const testeGoogle = new URLSearchParams(
+const testeNaUrl = new URLSearchParams(
     window.location.search
 ).get("testeGoogle") === "1";
+
+let testeGoogle = testeNaUrl;
+
+try {
+    if (testeNaUrl) {
+        sessionStorage.setItem("te_google_teste", "1");
+    }
+
+    testeGoogle = testeNaUrl ||
+        sessionStorage.getItem("te_google_teste") === "1";
+} catch (erro) {
+    testeGoogle = testeNaUrl;
+}
 
 const formLogin = document.getElementById("formLogin");
 const botaoLogin = formLogin.querySelector("button");
