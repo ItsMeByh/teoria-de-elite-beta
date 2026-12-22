@@ -32,7 +32,8 @@ async function verificarAcesso() {
         carregando.hidden = true;
         areaAluno.hidden = false;
         sair.hidden = false;
-
+await consultarBolsa(data.user.id);
+        
     } catch (erro) {
         carregando.textContent =
             "Não foi possível verificar seu acesso.";
