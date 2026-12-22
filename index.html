@@ -68,7 +68,22 @@
 
         <section class="login" id="login">
            <h2>Crie sua conta ou entre</h2>
-<button type="button" id="loginGoogle" disabled>
+<fieldset class="verificacao-idade">
+    <legend>Você possui 18 anos ou mais?</legend>
+
+    <label>
+        <input type="radio" name="idade" id="idadeMaior">
+        Sim, tenho 18 anos ou mais.
+    </label>
+
+    <label>
+        <input type="radio" name="idade" id="idadeMenor">
+        Não, sou menor de 18 anos.
+    </label>
+</fieldset>
+
+<p id="mensagemIdade" role="status"></p>
+            <button type="button" id="loginGoogle" disabled>
     Continuar com Google
 </button>
 
