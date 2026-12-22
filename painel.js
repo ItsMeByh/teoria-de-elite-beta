@@ -150,45 +150,68 @@ async function consultarBolsa(userId) {
     try {
         const { data, error } = await cliente
             .from("bolsas_fundadores")
-            .select("vaga")
+            .select("vaga, percentual_desconto, niveis_cobertos")
             .eq("user_id", userId)
             .maybeSingle();
 
         if (error) throw error;
 
-        if (data) {
-            mensagem.textContent =
-                "Parabéns! Você conquistou uma bolsa integral. Vaga " +
-                data.vaga + " de 5.";
-
-            mensagem.style.color = "#D4AF37";
-      await comemorarBolsa(data.vaga);
-        } else {
+        if (!data) {
             mensagem.textContent =
                 "Nenhuma bolsa atribuída à sua conta no momento.";
+            return;
         }
+
+        const vaga = Number(data.vaga);
+        const percentual = Number(data.percentual_desconto);
+        const niveis = Number(data.niveis_cobertos);
+
+        const integral =
+            Number.isInteger(vaga) &&
+            vaga >= 1 && vaga <= 5 &&
+            percentual === 100 && niveis === 3;
+
+        const parcial =
+            Number.isInteger(vaga) &&
+            vaga >= 6 && vaga <= 10 &&
+            percentual === 50 && niveis === 2;
+
+        if (!integral && !parcial) {
+            throw new Error("Registro de bolsa inválido");
+        }
+
+        const beneficio = integral
+            ? "Acesso gratuito aos três níveis da formação musical."
+            : "50% de desconto nos níveis I e II. O nível III não está incluído na bolsa.";
+
+        mensagem.textContent =
+            "Parabéns! Bolsa de " + percentual + "%. " +
+            beneficio + " Vaga " + vaga + " de 10.";
+
+        mensagem.style.color = "#D4AF37";
+
+        await comemorarBolsa(vaga, percentual, beneficio);
 
     } catch (erro) {
         mensagem.textContent =
             "Não foi possível consultar sua bolsa.";
     }
 }
-async function comemorarBolsa(vaga) {
+
+async function comemorarBolsa(vaga, percentual, beneficio) {
     try {
-        vaga = Number(vaga);
-
-        if (!Number.isInteger(vaga) || vaga < 1 || vaga > 5) {
-            return;
-        }
-
         const janela = document.getElementById("celebracaoBolsa");
         const confetes = document.getElementById("confetesBolsa");
         const textoVaga = document.getElementById("celebracaoVaga");
+        const textoPercentual = document.getElementById("celebracaoPercentual");
+        const textoBeneficio = document.getElementById("celebracaoBeneficio");
         const botao = document.getElementById("fecharCelebracao");
 
         if (
-            !janela || !confetes || !textoVaga || !botao ||
-            typeof janela.showModal !== "function" || janela.open
+            !janela || !confetes || !textoVaga ||
+            !textoPercentual || !textoBeneficio || !botao ||
+            typeof janela.showModal !== "function" ||
+            janela.open
         ) return;
 
         const { data, error } = await cliente.rpc(
@@ -197,8 +220,11 @@ async function comemorarBolsa(vaga) {
 
         if (error || data !== vaga) return;
 
+        textoPercentual.textContent = percentual + "%";
+        textoBeneficio.textContent = beneficio;
+
         textoVaga.textContent =
-            "Você conquistou a vaga " + vaga + " de 5.";
+            "Você conquistou a vaga " + vaga + " de 10.";
 
         confetes.replaceChildren();
 
@@ -211,6 +237,7 @@ async function comemorarBolsa(vaga) {
         janela.showModal();
 
         if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
             const cores = [
                 "#D4AF37",
                 "#FFD700",
@@ -223,11 +250,8 @@ async function comemorarBolsa(vaga) {
 
                 confete.className = "confete-dourado";
                 confete.style.left = Math.random() * 100 + "%";
-                confete.style.background =
-                    cores[i % cores.length];
-
-                confete.style.animationDelay =
-                    Math.random() * 1.5 + "s";
+                confete.style.background = cores[i % cores.length];
+                confete.style.animationDelay = Math.random() * 1.5 + "s";
 
                 confetes.appendChild(confete);
             }
