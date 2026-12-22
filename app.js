@@ -66,7 +66,7 @@ formLogin.addEventListener("submit", async (evento) => {
         mensagemLogin.style.color = "#75D88A";
 
         formLogin.reset();
-
+window.location.replace("painel.html");
     } catch (erro) {
         mensagemLogin.textContent =
             "Erro de conexão. Tente novamente.";
