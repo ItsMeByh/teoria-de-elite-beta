@@ -25,3 +25,52 @@ async function testarConexao() {
 }
 
 testarConexao();
+const formLogin = document.getElementById("formLogin");
+const botaoLogin = formLogin.querySelector("button");
+
+const mensagemLogin = document.createElement("p");
+mensagemLogin.setAttribute("role", "status");
+mensagemLogin.style.marginTop = "15px";
+formLogin.after(mensagemLogin);
+
+botaoLogin.disabled = false;
+
+formLogin.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    const email = document
+        .getElementById("emailLogin").value.trim();
+
+    const senha = document
+        .getElementById("senhaLogin").value;
+
+    botaoLogin.disabled = true;
+    mensagemLogin.textContent = "Entrando...";
+
+    try {
+        const { data, error } = await banco.auth.signInWithPassword({
+            email: email,
+            password: senha
+        });
+
+        if (error) {
+            mensagemLogin.textContent =
+                "Não foi possível entrar. Confira seus dados.";
+            mensagemLogin.style.color = "#FF6666";
+            return;
+        }
+
+        mensagemLogin.textContent =
+            "Login realizado com sucesso!";
+
+        mensagemLogin.style.color = "#75D88A";
+
+        formLogin.reset();
+
+    } catch (erro) {
+        mensagemLogin.textContent =
+            "Erro de conexão. Tente novamente.";
+    } finally {
+        botaoLogin.disabled = false;
+    }
+});
