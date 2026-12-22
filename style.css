@@ -391,3 +391,13 @@ footer a:focus-visible {
     outline: 2px solid #D4AF37;
     outline-offset: 4px;
 }
+/* Login tradicional desativado no pre-lancamento */
+#formLogin {
+    display: none !important;
+}
+
+/* Aparencia dos botoes bloqueados */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
