@@ -1,0 +1,76 @@
+const cliente = window.supabase.createClient(
+    window.TE_CONFIG.url,
+    window.TE_CONFIG.key
+);
+
+const areaAluno = document.getElementById("areaAluno");
+const carregando = document.getElementById("carregando");
+const sair = document.getElementById("sair");
+
+async function verificarAcesso() {
+    try {
+        const { data, error } = await cliente.auth.getUser();
+
+        if (error || !data.user) {
+            window.location.replace("./");
+            return;
+        }
+
+        if (!data.user.email_confirmed_at) {
+            await cliente.auth.signOut();
+            window.location.replace("./");
+            return;
+        }
+
+        const nome = data.user.user_metadata?.nome;
+
+        if (nome) {
+            document.getElementById("saudacao").textContent =
+                "Olá, " + nome + "!";
+        }
+
+        carregando.hidden = true;
+        areaAluno.hidden = false;
+        sair.hidden = false;
+
+    } catch (erro) {
+        carregando.textContent =
+            "Não foi possível verificar seu acesso.";
+    }
+}
+
+const abaCurso = document.getElementById("abaCurso");
+const abaComunidade = document.getElementById("abaComunidade");
+
+function abrirAba(curso) {
+    document.getElementById("conteudoCurso").hidden = !curso;
+    document.getElementById("conteudoComunidade").hidden = curso;
+
+    abaCurso.setAttribute("aria-pressed", String(curso));
+    abaComunidade.setAttribute("aria-pressed", String(!curso));
+}
+
+abaCurso.addEventListener("click", () => abrirAba(true));
+
+abaComunidade.addEventListener("click", () => abrirAba(false));
+
+sair.addEventListener("click", async () => {
+    sair.disabled = true;
+
+    try {
+        const { error } = await cliente.auth.signOut({
+            scope: "local"
+        });
+
+        if (error) throw error;
+
+        window.location.replace("./");
+
+    } catch (erro) {
+        carregando.hidden = false;
+        carregando.textContent = "Não foi possível sair. Tente novamente.";
+        sair.disabled = false;
+    }
+});
+
+verificarAcesso();
