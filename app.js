@@ -3,6 +3,49 @@ const banco = window.supabase.createClient(
     window.TE_CONFIG.key
 );
 
+const CADASTROS_ABERTOS = false;
+const GOOGLE_PUBLICO = false;
+
+const testeGoogle = new URLSearchParams(
+    window.location.search
+).get("testeGoogle") === "1";
+
+const formLogin = document.getElementById("formLogin");
+const botaoLogin = formLogin.querySelector("button");
+
+const botaoGoogle = document.getElementById("loginGoogle");
+const mensagemGoogle = document.getElementById("mensagemGoogle");
+
+const idadeMaior = document.getElementById("idadeMaior");
+const idadeMenor = document.getElementById("idadeMenor");
+const mensagemIdade = document.getElementById("mensagemIdade");
+
+let autenticando = false;
+
+function atualizarAcesso() {
+    const permitido = idadeMaior.checked && !autenticando;
+
+    botaoLogin.disabled = !permitido;
+
+    botaoGoogle.disabled =
+        !permitido || !(GOOGLE_PUBLICO || testeGoogle);
+
+    idadeMaior.disabled = autenticando;
+    idadeMenor.disabled = autenticando;
+
+    if (idadeMenor.checked) {
+        mensagemIdade.textContent =
+            "Solicite a participação de um responsável legal para realizar o cadastro.";
+    } else {
+        mensagemIdade.textContent = "";
+    }
+}
+
+idadeMaior.addEventListener("change", atualizarAcesso);
+idadeMenor.addEventListener("change", atualizarAcesso);
+
+atualizarAcesso();
+
 async function testarConexao() {
     try {
         const resposta = await fetch(
@@ -25,18 +68,16 @@ async function testarConexao() {
 }
 
 testarConexao();
-const formLogin = document.getElementById("formLogin");
-const botaoLogin = formLogin.querySelector("button");
 
 const mensagemLogin = document.createElement("p");
 mensagemLogin.setAttribute("role", "status");
 mensagemLogin.style.marginTop = "15px";
 formLogin.after(mensagemLogin);
 
-botaoLogin.disabled = false;
-
 formLogin.addEventListener("submit", async (evento) => {
     evento.preventDefault();
+
+    if (!idadeMaior.checked || autenticando) return;
 
     const email = document
         .getElementById("emailLogin").value.trim();
@@ -44,11 +85,13 @@ formLogin.addEventListener("submit", async (evento) => {
     const senha = document
         .getElementById("senhaLogin").value;
 
-    botaoLogin.disabled = true;
+    autenticando = true;
+    atualizarAcesso();
+
     mensagemLogin.textContent = "Entrando...";
 
     try {
-        const { data, error } = await banco.auth.signInWithPassword({
+        const { error } = await banco.auth.signInWithPassword({
             email: email,
             password: senha
         });
@@ -56,6 +99,7 @@ formLogin.addEventListener("submit", async (evento) => {
         if (error) {
             mensagemLogin.textContent =
                 "Não foi possível entrar. Confira seus dados.";
+
             mensagemLogin.style.color = "#FF6666";
             return;
         }
@@ -68,14 +112,15 @@ formLogin.addEventListener("submit", async (evento) => {
         formLogin.reset();
 
         window.location.replace("painel.html");
+
     } catch (erro) {
         mensagemLogin.textContent =
             "Erro de conexão. Tente novamente.";
     } finally {
-        botaoLogin.disabled = false;
+        autenticando = false;
+        atualizarAcesso();
     }
 });
-const CADASTROS_ABERTOS = false;
 
 const formCadastro = document.getElementById("formCadastro");
 const botaoCadastro = formCadastro.querySelector("button");
@@ -86,7 +131,7 @@ botaoCadastro.disabled = !CADASTROS_ABERTOS;
 formCadastro.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
-    if (!CADASTROS_ABERTOS) return;
+    if (!CADASTROS_ABERTOS || !idadeMaior.checked) return;
 
     const nome = document.getElementById("nome").value.trim();
     const email = document.getElementById("email").value.trim();
@@ -130,18 +175,17 @@ formCadastro.addEventListener("submit", async (evento) => {
         botaoCadastro.disabled = !CADASTROS_ABERTOS;
     }
 });
-const botaoGoogle = document.getElementById("loginGoogle");
-const mensagemGoogle = document.getElementById("mensagemGoogle");
-
-const GOOGLE_PUBLICO = false;
-const testeGoogle = new URLSearchParams(
-    window.location.search
-).get("testeGoogle") === "1";
-
-botaoGoogle.disabled = !(GOOGLE_PUBLICO || testeGoogle);
 
 botaoGoogle.addEventListener("click", async () => {
-    botaoGoogle.disabled = true;
+    if (
+        !idadeMaior.checked ||
+        autenticando ||
+        !(GOOGLE_PUBLICO || testeGoogle)
+    ) return;
+
+    autenticando = true;
+    atualizarAcesso();
+
     mensagemGoogle.textContent = "Conectando ao Google...";
 
     try {
@@ -163,6 +207,8 @@ botaoGoogle.addEventListener("click", async () => {
     } catch (erro) {
         mensagemGoogle.textContent =
             "Não foi possível entrar com Google. Tente novamente.";
-        botaoGoogle.disabled = false;
+
+        autenticando = false;
+        atualizarAcesso();
     }
 });
