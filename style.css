@@ -229,3 +229,106 @@ footer p {
         width: 75px;
     }
 }
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Aluno | Teoria de Elite</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="pagina-painel">
+
+    <header>
+        <a href="./" class="marca">
+            <img src="logo.png.jpeg" alt="Teoria de Elite">
+        </a>
+
+        <button id="sair" hidden>Sair</button>
+    </header>
+
+    <p id="carregando" role="status">
+        Verificando acesso...
+    </p>
+
+    <main id="areaAluno" hidden>
+
+        <section class="boas-vindas">
+            <span class="categoria">PRÉ-LANÇAMENTO</span>
+            <h1 id="saudacao">Seja bem-vindo!</h1>
+
+            <p>Você faz parte do início da nossa história.</p>
+        </section>
+
+        <nav class="abas" aria-label="Área do aluno">
+            <button id="abaCurso" aria-pressed="true">
+                Conheça a plataforma
+            </button>
+
+            <button id="abaComunidade" aria-pressed="false">
+                Comunidade
+            </button>
+        </nav>
+
+        <section id="conteudoCurso">
+
+            <h2>Sua formação musical</h2>
+
+            <p>
+                Uma jornada de aprendizado musical
+                do básico ao avançado.
+            </p>
+
+            <div class="niveis">
+
+                <article class="nivel-card">
+                    <h3>Nível I — Básico</h3>
+                    <p>50 aulas planejadas</p>
+                </article>
+
+                <article class="nivel-card">
+                    <h3>Nível II — Intermediário</h3>
+                    <p>50 aulas planejadas</p>
+                </article>
+
+                <article class="nivel-card">
+                    <h3>Nível III — Avançado</h3>
+                    <p>50 aulas planejadas</p>
+                </article>
+
+            </div>
+
+            <p>As aulas serão disponibilizadas posteriormente.</p>
+
+        </section>
+
+        <section id="conteudoComunidade" hidden>
+
+            <h2>Comunidade Teoria de Elite</h2>
+
+            <p>
+                Acompanhe as novidades, comunicados
+                e próximos passos da plataforma.
+            </p>
+
+            <div class="nivel-card">
+                <h3>WhatsApp oficial</h3>
+                <p>Grupo em preparação.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Teoria de Elite.</p>
+    </footer>
+
+</body>
+</html>
