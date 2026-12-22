@@ -1,4 +1,1 @@
-window.TE_CONFIG = {
-    url: "COLE_AQUI_A_URL_DO_PROJETO",
-    key: "COLE_AQUI_A_CHAVE_PUBLISHABLE"
-};
+
