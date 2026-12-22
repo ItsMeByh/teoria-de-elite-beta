@@ -234,3 +234,22 @@ window.addEventListener("pageshow", () => {
     atualizarAcesso();
     setTimeout(atualizarAcesso, 0);
 });
+if (GOOGLE_PUBLICO || testeGoogle) {
+    document.getElementById("avisoPreLancamento")
+        .style.display = "none";
+
+    document.getElementById("login")
+        .style.removeProperty("display");
+
+    const atalhoLogin = document.getElementById("atalhoLogin");
+
+    atalhoLogin.textContent = "Entrar";
+    atalhoLogin.href = "#login";
+
+    if (window.location.hash === "#login") {
+        requestAnimationFrame(() => {
+            document.getElementById("login")
+                .scrollIntoView();
+        });
+    }
+}
